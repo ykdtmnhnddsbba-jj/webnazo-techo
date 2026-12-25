@@ -19,7 +19,7 @@ const ITEMS_RAW=[
 ['ken-nazomap','なぞまっぷ 練習問題まとめ','なぞまっぷ','https://www.nazomap.com/entry/practice-nazo-all','ken',0,'',0,0,'','both','','初心者から上級者まで、レベル別に並んだ練習問題のまとめ。',''],
 ['ken-kanji','謎漢字テスト','回転プリン','https://nazokanji-test.netlify.app/','ken',2,'p',0,0,'','','','漢字テストの形をした謎解き。100点を目指す。',''],
 ['ken-jiatama2','ナゾトキ地頭タイプ診断 2','栄光ゼミナール×RIDDLER','https://eikoh.co.jp/nazo/vol02/','ken',2,'p',0,0,'','','','解いた結果から自分の考え方のタイプがわかる診断つき謎解き。',''],
-['ken-jiatama3','ナゾトキ地頭タイプ診断 2026春','栄光ゼミナール×RIDDLER','https://www.eikoh.co.jp/nazo/vol03/','ken',2,'p',0,0,'','','','上の診断の2026年春版。',''],
+['ken-jiatama3','ナゾトキ地頭タイプ診断 2026春','栄光ゼミナール×RIDDLER','https://www.eikoh.co.jp/nazo/vol03/','ken',2,'p',0,0,'','','','解いた結果から考え方のタイプがわかる診断の、2026年春版。',''],
 
 /* ---- 脱出・物語 ---- */
 ['esc-temple','なぞ遺跡からの脱出','なぞねぎ','https://nazonegi.github.io/home/works/temple/','esc',3,'o',30,45,'o','both','','小謎を集めて最後の大謎へ進む、王道の形。',''],
