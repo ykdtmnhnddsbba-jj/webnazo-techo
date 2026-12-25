@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>WEB謎手帖</title>
+<meta name="description" content="LINE不要・ブラウザだけで遊べるWEB謎のリンク集。時間・難易度・種類で選べます。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗝️</text></svg>">
+<style>
+:root{--bg:#12131a;--panel:#1b1d27;--panel2:#242736;--line:#2e3144;--text:#ecedf3;--sub:#a6aabf;--accent:#ffb84d;--teal:#5eead4;--pink:#ff8a9b;--gold:#fbbf24;--radius:14px;--head:58px}
+*{box-sizing:border-box}
+html{color-scheme:dark;scroll-padding-top:calc(var(--head) + 12px)}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 "Hiragino Sans","Noto Sans JP","Yu Gothic UI",sans-serif;overflow-wrap:anywhere}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--teal)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1680px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:10;background:rgba(18,19,26,.96);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:18px;min-height:var(--head)}
+h1{font-size:19px;margin:0;white-space:nowrap}
+nav{display:flex;gap:4px;flex:1}
+nav button{background:none;border:0;border-radius:10px;padding:9px 14px;color:var(--sub);white-space:nowrap}
+nav button:hover{color:var(--text)}
+nav button.on{background:var(--panel2);color:var(--accent);font-weight:700}
+#sync{border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:6px 14px;font-size:13px;color:var(--sub);white-space:nowrap}
+#sync.ok{color:var(--teal)}#sync.bad{color:var(--accent)}
+main.wrap{padding-top:20px;padding-bottom:60px}
+.layout{display:grid;grid-template-columns:300px minmax(0,1fr);gap:24px;align-items:start}
+aside{position:sticky;top:calc(var(--head) + 16px);background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;max-height:calc(100vh - var(--head) - 32px);overflow:auto}
+aside h2{font-size:13px;color:var(--sub);margin:16px 0 7px;font-weight:600}
+aside summary{display:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:var(--panel2);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:14px;line-height:1.4}
+.chip:hover{border-color:var(--sub)}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#1c1405;font-weight:700}
+input[type=search],select,textarea{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 12px;width:100%;font-size:16px}
+.bar{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.bar b{font-size:20px}
+.bar .sp{flex:1}
+.bar select{width:auto}
+.btn{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 16px}
+.btn:hover{border-color:var(--accent)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#1c1405;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;display:flex;flex-direction:column;gap:9px;min-width:0}
+.card.clear{border-color:#2c6b61}
+.card.hit{outline:3px solid var(--accent)}
+.card.dead{opacity:.55}
+.top{display:flex;gap:12px;align-items:flex-start}
+.ico{font-size:26px;line-height:1.2;flex:none}
+.card h3{margin:0;font-size:18px;line-height:1.45}
+.card h3 a{color:var(--text);text-decoration:none}
+.card h3 a:hover{color:var(--accent);text-decoration:underline}
+.by{color:var(--sub);font-size:13px}
+.card p{margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:5px 16px;font-size:14px;color:var(--sub)}
+.meta b{color:var(--text);font-weight:600}
+.meta small{font-size:12px}
+.lv{color:var(--gold);letter-spacing:1px}
+.note{color:var(--accent);font-size:13.5px}
+.why{color:var(--teal);font-size:14.5px}
+.act{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:auto;padding-top:4px}
+.st{background:none;border:1px solid var(--line);border-radius:10px;padding:7px 12px;font-size:14px;color:var(--sub)}
+.st:hover{color:var(--text);border-color:var(--sub)}
+.st.on{color:#0c1f1c;background:var(--teal);border-color:var(--teal);font-weight:700}
+.go{margin-left:auto;background:var(--accent);color:#1c1405;font-weight:700;border-radius:10px;padding:8px 18px;text-decoration:none;white-space:nowrap}
+.go:hover{filter:brightness(1.08)}
+.rec{border-top:1px solid var(--line);padding-top:10px;display:grid;gap:8px}
+.stars{display:flex;align-items:center;gap:0;flex-wrap:wrap}
+.stars button{background:none;border:0;font-size:24px;line-height:1;padding:5px 4px;color:#4a4e66}
+.stars button.on{color:var(--gold)}
+.stars .st{font-size:14px;line-height:1.65;padding:4px 12px;color:var(--sub);margin-left:12px}
+.stars .st.on{color:#0c1f1c}
+.more{background:none;border:0;color:var(--sub);font-size:13px;padding:7px 4px;text-decoration:underline}
+.empty{background:var(--panel);border:1px dashed var(--line);border-radius:var(--radius);padding:36px;text-align:center;color:var(--sub);grid-column:1/-1}
+.sec{margin:34px 0 12px}.bar+section .sec{margin-top:6px}
+.sec h2{margin:0;font-size:22px}.sec p{margin:2px 0 0;color:var(--sub)}
+.stat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.stat div{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:14px 18px;color:var(--sub);font-size:14px}
+.stat b{display:block;font-size:30px;line-height:1.3;color:var(--text)}
+.text{max-width:860px}.text h2{font-size:20px;margin:34px 0 8px}.text h2:first-child{margin-top:0}
+.text li{margin:6px 0}.text ul{padding-left:1.3em}
+.links{list-style:none;padding:0!important}.links li{border-bottom:1px solid var(--line);padding:9px 0;margin:0}.links span{display:block;color:var(--sub);font-size:14px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#32374f;border:1px solid var(--sub);border-radius:12px;padding:11px 20px;z-index:30;max-width:90vw;display:none}
+@media(max-width:1100px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:800px){
+ :root{--head:98px}
+ .wrap{padding:0 12px}
+ header .wrap{flex-wrap:wrap;gap:0 10px;padding-top:7px;padding-bottom:5px}
+ h1{flex:1;font-size:17px}nav{order:3;flex:0 0 100%;gap:2px}nav button{flex:1;padding:9px 2px;font-size:14px}
+ .layout{grid-template-columns:minmax(0,1fr);gap:14px}
+ aside{position:static;max-height:none;padding:12px 14px}
+ .stat{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .chip{padding:8px 13px}.card{padding:14px}.st{padding:9px 11px}
+ .go{margin-left:0;flex:1 0 100%;text-align:center;padding:11px;order:-1}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <h1>🗝️ WEB謎手帖</h1>
+ <nav id="nav" aria-label="メニュー"></nav>
+ <button id="sync" type="button">☁ Drive未連携</button>
+</div></header>
+<main class="wrap" id="main"></main>
+<div id="toast" role="status"></div>
+<script src="../portal/lib/techo-google.js?v=2"></script>
+<script src="data.js?v=1"></script>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const G={ken:['📝','検定対策'],esc:['🚪','脱出・物語'],short:['⚡','短編'],flash:['💡','ひらめき・パズル'],uchu:['🪐','宇宙謎'],big:['🏔️','大作・高難度'],corp:['🏢','企業コラボ']};
+const T=[['a','15分まで'],['b','30分まで'],['c','1時間まで'],['d','2時間まで'],['e','2時間より長い'],['x','時間不明']];
+const ST={want:'🔖 気になる',play:'✏️ 挑戦中',clear:'🏆 クリア'};
+const byId=Object.fromEntries(ITEMS.map(x=>[x.id,x]));
+
+/* ---------- 記録（端末に保存。つないだ人は Drive にも） ---------- */
+const KEY='webnazodb.v1',SKEY='webnazodb.settings',DRIVE_FILE='webnazo-db.json';
+const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+let db=read(KEY,{records:{}}),settings=read(SKEY,{});
+if(!db.records)db={records:{}};
+function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){toast('この端末に保存できませんでした。ブラウザの設定を確認してください')}}
+function saveSettings(){try{localStorage.setItem(SKEY,JSON.stringify(settings))}catch(e){}}
+const rec=id=>db.records[id]||{};
+function put(id,patch){db.records[id]={...rec(id),...patch,updated_at:new Date().toISOString()};saveLocal();scheduleSync()}
+function mergeRecords(a,b){const o={};new Set([...Object.keys(a),...Object.keys(b)]).forEach(k=>{const p=a[k],q=b[k];o[k]=!p?q:!q?p:(p.updated_at||'')>=(q.updated_at||'')?p:q});return o}
+
+/* ---------- 画面の状態 ---------- */
+const ui={tab:'find',q:'',g:new Set(),t:'',lv:new Set(),hint:false,dev:'',st:'',sort:'std',open:new Set(),n:40,filters:innerWidth>800};
+const TABS=[['find','さがす'],['course','準1級コース'],['log','記録'],['about','案内']];
+const bucket=x=>{const m=x.t1||(x.t0?1e9:0);return !m?'x':m<=15?'a':m<=30?'b':m<=60?'c':m<=120?'d':'e'};
+const LIM={a:15,b:30,c:60,d:120};
+const inTime=x=>ui.t==='x'?bucket(x)==='x':ui.t==='e'?bucket(x)==='e':x.t1>0&&x.t1<=LIM[ui.t];
+const mid=x=>x.t1||x.t0*2||0;
+function dur(m){if(m<60)return m+'分';if(m<1440)return (Math.round(m/6)/10)+'時間';if(m<43200)return Math.round(m/1440)+'日';if(m<525600)return Math.round(m/43200)+'か月';return Math.round(m/525600)+'年'}
+function timeText(x){if(!x.t0&&!x.t1)return '不明';if(!x.t1)return dur(x.t0)+'以上';if(!x.t0)return '〜'+dur(x.t1);return x.t0===x.t1?dur(x.t1):dur(x.t0)+'〜'+dur(x.t1)}
+const src=s=>s==='o'?'公式':s==='p'?'目安':'';
+const norm=s=>s.normalize('NFKC').toLowerCase();
+function list(){
+  const q=norm(ui.q).split(/\s+/).filter(Boolean);
+  const a=ITEMS.filter(x=>{
+    const r=rec(x.id);
+    if(ui.g.size&&!ui.g.has(x.g))return false;
+    if(ui.t&&!inTime(x))return false;
+    if(ui.lv.size&&!ui.lv.has(x.lv))return false;
+    if(ui.hint&&!/[hk]/.test(x.fl))return false;
+    if(ui.dev&&x.dev!==ui.dev&&x.dev!=='both')return false;
+    if(ui.st==='none'&&r.status)return false;
+    if(ui.st==='notclear'&&(r.status==='clear'||r.dead))return false;
+    if(q.length){const s=norm([x.title,x.by,x.d,x.note,G[x.g][1]].join(' '));if(!q.every(w=>s.includes(w)))return false}
+    return true;
+  });
+  const last=v=>v||1e12;
+  if(ui.sort==='time')a.sort((p,q)=>last(mid(p))-last(mid(q)));
+  if(ui.sort==='easy')a.sort((p,q)=>last(p.lv)-last(q.lv));
+  if(ui.sort==='hard')a.sort((p,q)=>q.lv-p.lv);
+  if(ui.sort==='name')a.sort((p,q)=>p.title.localeCompare(q.title,'ja'));
+  return a;
+}
+
+/* ---------- 描画 ---------- */
+function card(x,why){
+  const r=rec(x.id),op=ui.open.has(x.id)||r.status==='clear';
+  const lv=x.lv?`<span class="lv" aria-label="5段階の${x.lv}">${'★'.repeat(x.lv)}${'☆'.repeat(5-x.lv)}</span> <small>${src(x.lvs)}</small>`:'<b>不明</b>';
+  const tags=[x.dev==='pc'?'💻 PC向き':x.dev==='sp'?'📱 スマホ向き':'',/h/.test(x.fl)?'ヒントあり':'',/k/.test(x.fl)?'解説あり':'',/s/.test(x.fl)?'🔊 音が必要':'',/2/.test(x.fl)?'👥 2人用':'',/y/.test(x.fl)?'💴 有料':''].filter(Boolean);
+  return `<article class="card ${r.status||''} ${r.dead?'dead':''}" id="c-${x.id}" data-id="${x.id}">
+  <div class="top"><span class="ico" title="${G[x.g][1]}" aria-hidden="true">${G[x.g][0]}</span><div><h3><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.title)}</a></h3><div class="by">${esc(x.by)}　${G[x.g][1]}</div></div></div>
+  ${why?`<p class="why">${esc(why)}</p>`:''}<p>${esc(x.d)}</p>
+  <div class="meta"><span>難易度 ${lv}</span><span>時間 <b>${timeText(x)}</b> <small>${src(x.ts)}</small></span>${tags.map(t=>`<span>${t}</span>`).join('')}</div>
+  ${x.note?`<p class="note">⚠ ${esc(x.note)}</p>`:''}
+  <div class="act">${Object.entries(ST).map(([k,l])=>`<button class="st ${r.status===k?'on':''}" data-st="${k}" aria-pressed="${r.status===k}">${l}</button>`).join('')}
+  <button class="more" data-more aria-expanded="${op}">${r.memo?'メモあり':'メモ'}</button>
+  <a class="go" href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">遊ぶ ↗</a></div>
+  ${op?`<div class="rec"><div class="stars" role="group" aria-label="自分の評価">${[1,2,3,4,5].map(n=>`<button data-rate="${n}" class="${(r.rate||0)>=n?'on':''}" aria-label="評価 ${n}">★</button>`).join('')}<button class="st ${r.nohint?'on':''}" data-nohint aria-pressed="${!!r.nohint}">ノーヒント</button><button class="st ${r.dead?'on':''}" data-dead aria-pressed="${!!r.dead}">開けなかった</button></div>
+  <textarea rows="2" data-memo aria-label="メモ" placeholder="メモ（詰まったところ、覚えた解き方など）">${esc(r.memo)}</textarea></div>`:''}
+  </article>`;
+}
+const chips=(name,opts,on)=>`<div class="chips">${opts.map(([k,l])=>`<button class="chip ${on(k)?'on':''}" data-f="${name}" data-v="${k}" aria-pressed="${on(k)}">${l}</button>`).join('')}</div>`;
+function filtersHtml(){
+  const has=ui.g.size||ui.t||ui.lv.size||ui.hint||ui.dev||ui.st||ui.q;
+  return `<input type="search" id="q" placeholder="題名・作者・ことばで検索" aria-label="検索" value="${esc(ui.q)}">
+  <button class="btn" id="ftoggle" aria-expanded="${ui.filters}" style="width:100%;margin-top:10px">条件でしぼる ${ui.filters?'▲':'▼'}</button>
+  ${ui.filters?`<h2>かかる時間</h2>${chips('t',T,k=>ui.t===k)}
+  <h2>種類</h2>${chips('g',Object.entries(G).map(([k,v])=>[k,v[0]+' '+v[1]]),k=>ui.g.has(k))}
+  <h2>難易度</h2>${chips('lv',[1,2,3,4,5].map(n=>[n,'★'+n]).concat([[0,'不明']]),k=>ui.lv.has(+k))}
+  <h2>そのほか</h2>${chips('x',[['hint','ヒント・解説あり'],['pc','PCで遊ぶ'],['sp','スマホで遊ぶ'],['none','記録なし'],['notclear','クリア以外']],k=>k==='hint'?ui.hint:k==='pc'||k==='sp'?ui.dev===k:ui.st===k)}`:''}
+  ${has?'<button class="btn" id="reset" style="width:100%;margin-top:14px">条件をすべて外す</button>':''}`;
+}
+function resultHtml(){
+  const a=list();
+  return `<div class="bar"><b>${a.length}件</b><span class="sp"></span><button class="btn pri" id="rnd">🎲 おまかせで1本</button>
+  <select id="sort" aria-label="並び順">${[['std','種類の順'],['time','時間が短い順'],['easy','やさしい順'],['hard','難しい順'],['name','名前の順']].map(([k,l])=>`<option value="${k}" ${ui.sort===k?'selected':''}>${l}</option>`).join('')}</select></div>
+  <div class="grid">${a.slice(0,ui.n).map(x=>card(x)).join('')||'<div class="empty">この条件に合う謎はありません。条件をひとつ外してみてください。</div>'}</div>
+  ${a.length>ui.n?`<p style="text-align:center;margin-top:20px"><button class="btn" id="moreItems">続きを表示（あと${a.length-ui.n}件）</button></p>`:''}`;
+}
+function logHtml(){
+  const rs=ITEMS.filter(x=>{const r=rec(x.id);return r.status||r.memo||r.rate||r.dead});
+  const c=k=>ITEMS.filter(x=>rec(x.id).status===k);
+  const cl=c('clear'),sec=(t,a)=>a.length?`<div class="sec"><h2>${t} <small>${a.length}件</small></h2></div><div class="grid">${a.sort((p,q)=>(rec(q.id).updated_at||'').localeCompare(rec(p.id).updated_at||'')).map(x=>card(x)).join('')}</div>`:'';
+  if(!rs.length)return '<div class="empty">まだ記録がありません。「さがす」で気になる謎に 🔖 をつけると、ここに集まります。</div>';
+  return `<div class="stat"><div><b>${cl.length}</b>クリア</div><div><b>${cl.filter(x=>rec(x.id).nohint).length}</b>うちノーヒント</div><div><b>${c('play').length}</b>挑戦中</div><div><b>${c('want').length}</b>気になる</div></div>
+  ${sec('✏️ 挑戦中',c('play'))}${sec('🔖 気になる',c('want'))}${sec('🏆 クリア',cl)}${sec('そのほかの記録',rs.filter(x=>!rec(x.id).status))}`;
+}
+function courseHtml(){
+  const all=COURSE.flatMap(s=>s.ids.map(i=>i[0])),n=all.filter(i=>rec(i).status==='clear').length;
+  return `<div class="bar"><b>準1級コース</b><span style="color:var(--sub)">${all.length}本のうち ${n}本クリア</span></div>`+COURSE.map(s=>`<section><div class="sec"><h2>${s.h}</h2><p>${s.p}</p></div><div class="grid">${s.ids.map(([i,w])=>card(byId[i],w)).join('')}</div></section>`).join('');
+}
+const linkList=a=>`<ul class="links">${a.map(([t,u,d])=>`<li><a href="${u}" target="_blank" rel="noopener noreferrer">${esc(t)}</a><span>${esc(d)}</span></li>`).join('')}</ul>`;
+function aboutHtml(){return `<div class="text">
+<h2>この一覧について</h2>
+<p>LINEの登録がいらず、ブラウザだけで遊べる謎解きを${ITEMS.length}件集めました。${CHECKED.replace(/-/g,'/')}に1件ずつページを開き、つながることを確認しています。</p>
+<ul><li>最後まで遊んで確かめたわけではありません。途中の不具合やLINEへの案内があれば「開けなかった」とメモを使ってください。</li>
+<li>難易度と時間の「公式」は作者の表示、「目安」は遊んだ人の評価や紹介記事をもとにした大まかな値です。わからないものは「不明」にしています。</li>
+<li>有料なのは「いつでも謎検」だけです。</li>
+<li>謎の権利はそれぞれの作者のものです。ここにはリンクと短い紹介だけを置いています。</li></ul>
+<h2>宇宙謎とは</h2><p>ルールの説明がなく、触りながら「何をすればいいのか」から考える謎です。初めてなら makerule や Buttons' Array が入りやすいです。</p>
+<h2>記録の保存</h2><p>クリアや評価、メモはこの端末に保存されます。右上の「☁」からGoogleにつなぐと、自分のGoogleドライブに保存され、PCとスマホで同じ記録を使えます。</p>
+<h2>作者のページ</h2><p>気に入った作者がいたら、ほかの作品もどうぞ。</p>${linkList(HUBS)}
+<h2>ほかのリンク集</h2><p>候補探しと難易度の目安は、下のページも参考にしました。</p>${linkList(LISTS)}
+</div>`}
+function render(){
+  $('#nav').innerHTML=TABS.map(([k,l])=>`<button data-tab="${k}" class="${ui.tab===k?'on':''}" ${ui.tab===k?'aria-current="page"':''}>${l}</button>`).join('');
+  $('#main').innerHTML=ui.tab==='find'?`<div class="layout"><aside id="side">${filtersHtml()}</aside><section id="res">${resultHtml()}</section></div>`:ui.tab==='course'?courseHtml():ui.tab==='log'?logHtml():aboutHtml();
+}
+function refind(){ui.n=40;$('#side').innerHTML=filtersHtml();$('#res').innerHTML=resultHtml()}
+let toastT;function toast(m,ms=3500){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toastT);toastT=setTimeout(()=>t.style.display='none',ms)}
+function setTab(t){ui.tab=t;try{history.replaceState(null,'',t==='find'?location.pathname:'#'+t)}catch(e){}render();scrollTo(0,0)}
+/* カード1枚だけ描き直す（しぼり込み中に記録しても、並びを動かさない） */
+function redraw(id){const el=document.getElementById('c-'+id);if(!el)return;const w=el.querySelector('.why');el.outerHTML=card(byId[id],w?w.textContent:'')}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.tab)return setTab(b.dataset.tab);
+  if(b.id==='sync')return driveSync(true);
+  if(b.id==='ftoggle'){ui.filters=!ui.filters;$('#side').innerHTML=filtersHtml();return}
+  if(b.id==='reset'){ui.q='';ui.g.clear();ui.t='';ui.lv.clear();ui.hint=false;ui.dev='';ui.st='';return refind()}
+  if(b.id==='moreItems'){ui.n+=40;$('#res').innerHTML=resultHtml();return}
+  if(b.id==='rnd')return pickRandom();
+  if(b.dataset.f){
+    const f=b.dataset.f,v=b.dataset.v;
+    if(f==='x'){if(v==='hint')ui.hint=!ui.hint;else if(v==='pc'||v==='sp')ui.dev=ui.dev===v?'':v;else ui.st=ui.st===v?'':v}
+    else if(f==='t')ui.t=ui.t===v?'':v;
+    else{const s=ui[f],k=f==='lv'?+v:v;s.has(k)?s.delete(k):s.add(k)}
+    refind();const again=document.querySelector(`[data-f="${f}"][data-v="${v}"]`);if(again)again.focus({preventScroll:true});return;
+  }
+  const c=b.closest('.card');if(!c)return;const id=c.dataset.id,r=rec(id);
+  if(b.dataset.st)put(id,{status:r.status===b.dataset.st?'':b.dataset.st});
+  else if(b.dataset.rate)put(id,{rate:r.rate===+b.dataset.rate?0:+b.dataset.rate});
+  else if('nohint' in b.dataset)put(id,{nohint:!r.nohint});
+  else if('dead' in b.dataset)put(id,{dead:!r.dead});
+  else if('more' in b.dataset){ui.open.has(id)?ui.open.delete(id):ui.open.add(id)}
+  else return;
+  if(ui.tab==='log'&&b.dataset.st)render();else redraw(id);
+});
+document.addEventListener('input',e=>{
+  if(e.target.id==='q'){ui.q=e.target.value;ui.n=40;$('#res').innerHTML=resultHtml()}
+  if('memo' in e.target.dataset){const id=e.target.closest('.card').dataset.id;put(id,{memo:e.target.value})}
+});
+document.addEventListener('change',e=>{if(e.target.id==='sort'){ui.sort=e.target.value;ui.n=40;$('#res').innerHTML=resultHtml()}});
+function pickRandom(){
+  const a=list(),b=a.filter(x=>rec(x.id).status!=='clear'&&!rec(x.id).dead);
+  if(!b.length)return toast(a.length?'この条件の謎は、もう全部クリアしています':'この条件に合う謎がありません');
+  const x=b[Math.floor(Math.random()*b.length)];
+  ui.n=Math.max(ui.n,a.indexOf(x)+1);$('#res').innerHTML=resultHtml();
+  const el=document.getElementById('c-'+x.id);el.classList.add('hit');el.scrollIntoView({block:'center'});toast('今日はこれ:「'+x.title+'」');
+}
+
+/* ---------- Google ドライブ同期（手帖共通の部品を使う） ---------- */
+const CLIENT_ID='568813131190-9pb3hf0f3g3rbiglkq4nbk88g4eltk9p.apps.googleusercontent.com';
+const GA=window.TechoGoogle?TechoGoogle.create({site:'webnazo',clientId:()=>CLIENT_ID}):null;
+let syncing=false,syncTimer,driveId=null;
+function setSync(s){if(GA)GA.note(s);const [t,c]={off:['☁ Drive未連携',''],need:['☁ 要再接続','bad'],ok:['☁ 同期済み','ok'],dirty:['☁ 未同期','bad'],busy:['☁ 同期中',''],bad:['☁ 同期エラー','bad']}[s];const b=$('#sync');b.textContent=t;b.className=c}
+async function driveSync(byHand){
+  if(syncing)return false;
+  if(!GA){if(byHand)toast('同期の部品を読み込めませんでした。記録はこの端末に残っています');return false}
+  syncing=true;setSync('busy');
+  try{
+    if(!(await GA.ensure(byHand))){
+      if(byHand&&navigator.onLine===false)throw new Error('いまは通信できません。記録はこの端末に残ります');
+      if(byHand){await GA.redirect('');return false}
+      throw new Error('再接続が必要です');
+    }
+    let changed=false;
+    driveId=await GA.syncFile(DRIVE_FILE,driveId,remote=>{
+      const before=JSON.stringify(db.records),m=mergeRecords(db.records,(remote&&remote.records)||{});
+      changed=Object.keys(m).some(k=>JSON.stringify(m[k])!==JSON.stringify(db.records[k]));
+      if(changed){db.records=m;saveLocal()}
+    },()=>JSON.stringify({_readme:'WEB謎手帖の記録。records[ID]: status=want|play|clear, rate=1-5, nohint=ノーヒント, dead=開けなかった, memo=メモ',records:db.records},null,1));
+    settings.drive_linked=true;saveSettings();setSync('ok');
+    if(changed&&!(document.activeElement&&'memo' in document.activeElement.dataset))render();
+    if(byHand)toast('Googleドライブと同期しました');
+    return true;
+  }catch(e){
+    if(e&&e.forget)driveId=null;
+    setSync(byHand?'bad':GA.failState(e));if(byHand)toast(e.message,5000);console.warn(e);return false;
+  }finally{syncing=false}
+}
+function scheduleSync(){if(!settings.drive_linked)return;setSync('dirty');clearTimeout(syncTimer);const go=()=>{if(syncing){syncTimer=setTimeout(go,1000);return}driveSync(false)};syncTimer=setTimeout(go,2500)}
+addEventListener('pageshow',e=>{if(e.persisted){syncing=false;if(settings.drive_linked)driveSync(false)}});
+
+const h=location.hash.slice(1);if(TABS.some(t=>t[0]===h))ui.tab=h;
+render();setSync(settings.drive_linked?'need':'off');
+if(GA){const m=GA.message();if(m)setTimeout(()=>toast(m,6000),300);GA.boot(()=>settings.drive_linked,()=>driveSync(false))}
+</script>
+</body>
+</html>
